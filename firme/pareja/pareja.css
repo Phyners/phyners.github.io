@@ -1,0 +1,74 @@
+/*
+ * La página de respaldo de la tarjeta de pareja (encargo 20, C16). Con los
+ * colores de `estilos.css` (paleta «Calma», claro y oscuro). La fecha, grande.
+ */
+
+.tarjeta {
+  margin: 24px 0 32px;
+  padding: 20px;
+  background: var(--primario-suave);
+  border-radius: 20px;
+}
+.tarjeta p {
+  margin: 0 0 0.6em;
+}
+.tarjeta-nombre {
+  font-weight: 900;
+  font-size: 1.25rem;
+}
+.tarjeta-etiqueta {
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: var(--texto-secundario);
+  margin-bottom: 0.2em;
+}
+.tarjeta-fecha {
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.tarjeta-fuerte {
+  font-weight: 800;
+}
+.tarjeta-pie {
+  font-size: 0.95rem;
+  color: var(--texto-secundario);
+}
+.tarjeta p:last-child {
+  margin-bottom: 0;
+}
+
+.aviso {
+  margin: 24px 0 32px;
+  padding: 16px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+}
+.aviso p {
+  margin: 0;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--primario);
+  color: var(--sobre-primario);
+  font-weight: 900;
+  text-decoration: none;
+}
+.boton:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .tarjeta-fecha {
+    font-size: 1.625rem;
+  }
+}

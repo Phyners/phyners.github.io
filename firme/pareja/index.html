@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Tarjeta de pareja · Firme</title>
+<meta name="description" content="La tarjeta que te han compartido desde Firme. Se lee solo en tu navegador.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../icono.png">
+<link rel="stylesheet" href="../../estilos.css">
+<link rel="stylesheet" href="pareja.css">
+<script src="tarjeta.js" defer></script>
+</head>
+<body>
+<a class="saltar" id="t-saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera"><a class="marca" href="../"><img src="../icono.png" alt="" width="40" height="40"><span>Firme</span></a></header>
+<main id="contenido">
+<h1 id="t-titulo">Tarjeta de pareja</h1>
+
+<section id="tarjeta" class="tarjeta" hidden aria-live="polite">
+<p class="tarjeta-nombre" id="tarjeta-nombre"></p>
+<div id="tarjeta-regla" hidden>
+<p class="tarjeta-etiqueta" id="t-proxima">Próxima regla</p>
+<p class="tarjeta-fecha" id="tarjeta-rango"></p>
+<p class="tarjeta-fuerte" id="tarjeta-pronto" hidden>En unos días le viene la regla: un detalle no sobra.</p>
+<p id="tarjeta-ciclos"></p>
+</div>
+<p id="tarjeta-pauta" hidden></p>
+<p id="tarjeta-estado" hidden></p>
+<p class="tarjeta-pie" id="tarjeta-caduca"></p>
+<p class="tarjeta-pie" id="tarjeta-aviso" hidden>Son estimaciones. Firme no es un método anticonceptivo.</p>
+</section>
+
+<section id="error" class="aviso" hidden>
+<p id="error-texto"></p>
+</section>
+
+<p id="sin-tarjeta">Esta página enseña la tarjeta que te han compartido desde Firme. Ábrela desde el enlace del mensaje.</p>
+
+<h2 id="t-con-firme">¿Tienes Firme en Android?</h2>
+<p id="t-con-firme-texto">Al tocar el enlace del mensaje se abre Firme y te pregunta si quieres aceptar la tarjeta. Si se ha abierto esta página, prueba con este botón:</p>
+<p><a class="boton" id="abrir-firme" href="firme://pareja">Abrir en Firme</a></p>
+<p id="t-actualizar">Si no se abre, comprueba que tienes la última versión de Firme.</p>
+
+<h2 id="t-sin-firme">¿No tienes Firme?</h2>
+<p id="t-sin-firme-texto">Firme es una app gratuita para Android, sin cuentas ni anuncios. Con ella te llegan los avisos de la tarjeta. Con un iPhone, o sin instalarla, la tarjeta se ve en esta página siempre que abras el enlace.</p>
+<!-- ENLACE DE GOOGLE PLAY PENDIENTE: va aquí cuando la app esté publicada -->
+
+<h2 id="t-privacidad">Tu privacidad y la suya</h2>
+<p><span id="t-privacidad-antes">La tarjeta va dentro del enlace, detrás del símbolo </span><code>#</code><span id="t-privacidad-despues">. Esa parte la lee solo tu navegador: no llega a ningún servidor, y esta página no la envía ni la guarda. Sin cookies y sin analíticas.</span></p>
+<p id="t-privacidad-elige">Solo lleva lo que tu pareja ha elegido compartir, y caduca a los 2 meses.</p>
+</main>
+<footer class="pie">
+<nav id="t-pie" aria-label="Enlaces de la web">
+<a href="../">Firme</a>
+<a id="t-pie-privacidad" href="../privacidad/">Política de privacidad</a>
+<a id="t-pie-condiciones" href="../condiciones/">Condiciones de uso</a>
+<a id="t-pie-ayuda" href="../ayuda/">Ayuda</a>
+<a href="../../">Phyners</a>
+</nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" data-en-title="A routine for Firme" data-en-description="Someone has sent you a training routine for Firme, the free Android app.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una rutina para Firme</title>
+<meta name="description" content="Alguien te ha pasado una rutina de entreno para Firme, la app gratuita para Android.">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<!-- Nada sale de esta página: sin conexiones, sin formularios y solo lo de esta web. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" type="image/png" href="../icono.png">
+<link rel="stylesheet" href="../../estilos.css">
+<script src="../bilingue.js" defer></script>
+<script src="rutina.js" defer></script>
+<style>
+.compartido { margin: 24px 0; padding: 20px; background: var(--superficie); border: 1px solid var(--linea); border-radius: 20px; }
+.compartido h2 { margin-top: 0; }
+.compartido h3 { margin: 1.2em 0 0.3em; }
+.compartido ul { list-style: none; padding: 0; margin: 0; }
+.compartido li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; margin: 0; border-bottom: 1px solid var(--linea); }
+.compartido li:last-child { border-bottom: 0; }
+.cifra { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--texto-secundario); }
+.etiqueta { margin: 0 0 4px; font-weight: 800; color: var(--texto-secundario); }
+.boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 0; border-radius: 14px; background: var(--primario); color: var(--sobre-primario); font: inherit; font-weight: 800; cursor: pointer; }
+.boton:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+.nota { color: var(--texto-secundario); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido" data-en="Skip to content">Ir al contenido</a>
+<header class="cabecera"><a class="marca" href="../" data-en-href="../en/"><img src="../icono.png" alt="" width="40" height="40"><span>Firme</span></a></header>
+<main id="contenido">
+<h1 data-en="A routine for Firme">Una rutina para Firme</h1>
+<p class="entradilla" data-en="Someone has sent you their training routine. It only has the exercises: nothing about the person who sent it.">Alguien te ha pasado su rutina de entreno. Solo trae los ejercicios: nada de quien la manda.</p>
+
+<section id="rutina" class="compartido" aria-live="polite" hidden>
+<p class="etiqueta" id="rutina-sesiones"></p>
+<h2 id="rutina-nombre"></h2>
+<div id="rutina-lista"></div>
+</section>
+<p id="sin-rutina" class="compartido" hidden data-en="This link doesn&#x27;t have a routine, or it arrived cut off. Ask for it to be sent again.">Este enlace no trae ninguna rutina, o ha llegado cortado. Pide que te lo vuelvan a mandar.</p>
+<p id="version-nueva" class="compartido" hidden data-en="This routine comes from a newer version of Firme. Update the app to open it.">Esta rutina viene de una versión más nueva de Firme. Actualiza la app para abrirla.</p>
+<noscript><p class="compartido">Para ver la rutina aquí hace falta que el navegador tenga JavaScript activado. Si tienes Firme, también puedes abrirla allí.</p>
+<p class="compartido" lang="en">To see the routine here, your browser needs JavaScript turned on. If you have Firme, you can also open it there.</p></noscript>
+
+<h2 data-en="Do you have Firme?">¿Tienes Firme?</h2>
+<p data-en="If the link opened in your browser instead of the app, copy it and paste it into Firme, in &lt;strong&gt;Training › Change exercises › Import a routine&lt;/strong&gt;. Before anything changes, you&#x27;ll see what it contains.">Si el enlace se ha abierto en el navegador en vez de en la app, cópialo y pégalo en Firme, en <strong>Entreno › Cambiar ejercicios › Importar una rutina</strong>. Antes de cambiar nada verás lo que trae.</p>
+<p><button class="boton" type="button" id="copiar" hidden data-en="Copy the link">Copiar el enlace</button> <span id="copiado" class="nota" role="status"></span></p>
+
+<h2 data-en="Don&#39;t have Firme?">¿No tienes Firme?</h2>
+<p data-en="Firme is a free Android app that builds your food, training and sleep plan, and you stick to it with one tap. No account, no ads and your data never leaves your phone. &lt;a href=&quot;../en/&quot;&gt;More about Firme&lt;/a&gt;.">Firme es una app gratuita para Android que te monta el plan de comida, entreno y sueño, y lo cumples con un toque. Sin cuenta, sin anuncios y sin que tus datos salgan del teléfono. <a href="../">Más sobre Firme</a>.</p>
+<!-- ENLACE DE GOOGLE PLAY PENDIENTE: va aquí cuando la app esté publicada -->
+
+<h2 data-en="Your privacy">Tu privacidad</h2>
+<p class="nota" data-en="The routine travels inside the link, after the &lt;code&gt;#&lt;/code&gt; symbol. That part never reaches any server: only your browser reads it, on this page, and it isn&#x27;t saved or sent anywhere.">La rutina va dentro del enlace, detrás del símbolo <code>#</code>. Esa parte nunca llega a ningún servidor: la lee solo tu navegador, en esta página, y no se guarda ni se manda a ningún sitio.</p>
+</main>
+<footer class="pie">
+<nav aria-label="Enlaces de la web" data-en-aria-label="Site links">
+<a href="../" data-en-href="../en/">Firme</a>
+<a href="../privacidad/" data-en-href="../en/privacy/" data-en="Privacy policy">Política de privacidad</a>
+<a href="../condiciones/" data-en-href="../en/terms/" data-en="Terms of use">Condiciones de uso</a>
+<a href="../ayuda/" data-en-href="../en/help/" data-en="Help">Ayuda</a>
+<a href="../../" data-en-href="../../en/">Phyners</a>
+</nav>
+</footer>
+</body>
+</html>
