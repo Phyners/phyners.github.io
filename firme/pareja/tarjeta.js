@@ -49,6 +49,8 @@
         implante: 'su implante',
         diu: 'su DIU',
         otro: 'su anticonceptivo',
+        // Pulido 27b (respuesta 1): con «tratamiento», algo neutro.
+        toma: 'su toma diaria',
       },
       errores: {
         roto: 'Este enlace está incompleto o ha cambiado por el camino. Pide que te lo vuelvan a enviar.',
@@ -114,6 +116,7 @@
         implante: 'their implant',
         diu: 'their IUD',
         otro: 'their contraception',
+        toma: 'their daily dose',
       },
       errores: {
         roto: 'This link is incomplete or changed along the way. Ask for it to be sent again.',
