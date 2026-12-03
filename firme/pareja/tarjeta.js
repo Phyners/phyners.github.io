@@ -52,6 +52,10 @@
         // Pulido 27b (respuesta 1): con «tratamiento», algo neutro.
         toma: 'su toma diaria',
       },
+      // Bloque 28-30 (respuesta 20): con `toma`, el anillo o el parche, «su cambio»; las
+      // demás que no son de cada día, «su toma». Fuera de `metodos`: no son métodos.
+      tomaCambio: 'su cambio',
+      tomaSuelta: 'su toma',
       errores: {
         roto: 'Este enlace está incompleto o ha cambiado por el camino. Pide que te lo vuelvan a enviar.',
         caducado: 'Esta tarjeta ya ha caducado. Si quieres, pide una nueva.',
@@ -72,7 +76,11 @@
       nombre: function (n) {
         return 'La tarjeta de ' + n;
       },
-      pausada: 'Tu pareja ha pausado lo que comparte.',
+      // Encargo 29: la pausa puede llegar de cualquier persona (también de la familia):
+      // con su nombre, como la app (`pareja:enlace.pausada`).
+      pausada: function (n) {
+        return n + ' ha pausado lo que comparte.';
+      },
       dejada: function (n) {
         return n + ' ha dejado de compartir.';
       },
@@ -118,6 +126,8 @@
         otro: 'their contraception',
         toma: 'their daily dose',
       },
+      tomaCambio: 'their change',
+      tomaSuelta: 'their dose',
       errores: {
         roto: 'This link is incomplete or changed along the way. Ask for it to be sent again.',
         caducado: 'This card has expired. If you like, ask for a new one.',
@@ -137,7 +147,9 @@
       nombre: function (n) {
         return n + "'s card";
       },
-      pausada: 'Your partner has paused what they share.',
+      pausada: function (n) {
+        return n + ' has paused what they share.';
+      },
       dejada: function (n) {
         return n + ' has stopped sharing.';
       },
@@ -158,10 +170,11 @@
       },
       pagina: {
         lang: 'en',
-        titulo: 'Partner card · Firme',
+        // El título no dice de qué es (decisión de Alejandro): «Firme», en los dos idiomas.
+        titulo: 'Firme',
         textos: {
           't-saltar': 'Skip to content',
-          't-titulo': 'Partner card',
+          't-titulo': 'A card',
           't-proxima': 'Next period',
           'tarjeta-pronto': 'Their period is due in a few days: a kind gesture never hurts.',
           'tarjeta-aviso': 'These are estimates. Firme is not a method of contraception.',
@@ -180,7 +193,7 @@
           't-privacidad-despues':
             " symbol. Only your browser reads that part: it never reaches any server, and this page doesn't send or store it. No cookies and no analytics.",
           't-privacidad-elige':
-            'It only includes what your partner chose to share, and it expires after 2 months.',
+            'It only includes what they chose to share with you, and it expires after 2 months.',
           't-pie-privacidad': 'Privacy policy',
           't-pie-condiciones': 'Terms of use',
           't-pie-ayuda': 'Help',
@@ -408,7 +421,7 @@
     var nombre = t.nombre.trim();
     mostrar('tarjeta-nombre', T.nombre(nombre));
     if (t.estado === 'pausada') {
-      mostrar('tarjeta-estado', T.pausada);
+      mostrar('tarjeta-estado', T.pausada(nombre));
     } else if (t.estado === 'dejada') {
       mostrar('tarjeta-estado', T.dejada(nombre));
     } else {
@@ -423,11 +436,25 @@
         mostrar('tarjeta-aviso');
       }
       if (t.pauta) {
-        mostrar('tarjeta-pauta', T.pauta(T.metodos[t.pauta.metodo]));
+        mostrar('tarjeta-pauta', T.pauta(nombreMetodo(t.pauta)));
       }
     }
     mostrar('tarjeta-caduca', T.caduca(enTexto(leida.caduca)));
     mostrar('tarjeta');
+  }
+
+  /**
+   * El nombre del método, como en la app (`textos.ts` de la pareja). Con `toma`
+   * (algo neutro: tratamiento o «Prefiero no decirlo»), según la pauta: la de
+   * cada día, «su toma diaria»; la del anillo o el parche (se pone y se quita),
+   * «su cambio»; las demás, «su toma».
+   */
+  function nombreMetodo(pauta) {
+    if (pauta.metodo !== 'toma') return T.metodos[pauta.metodo];
+    var tipo = pauta.regla.tipo;
+    if (tipo === 'diaria' || tipo === 'ciclo') return T.metodos.toma;
+    if (tipo === 'semanal_con_descanso' || tipo === 'bloques') return T.tomaCambio;
+    return T.tomaSuelta;
   }
 
   traducirPagina();

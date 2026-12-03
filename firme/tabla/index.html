@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<!-- Encargo 29: el título y la descripción no dicen de qué es (WhatsApp los enseña en la vista previa del enlace). -->
+<title>Firme</title>
+<meta name="description" content="Se lee solo en tu navegador.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../icono.png">
+<link rel="stylesheet" href="../../estilos.css">
+<link rel="stylesheet" href="../pareja/pareja.css">
+<link rel="stylesheet" href="../tarjeta/tarjeta.css">
+<script src="tabla.js" defer></script>
+</head>
+<body>
+<a class="saltar" id="t-saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera"><a class="marca" href="../"><img src="../icono.png" alt="" width="40" height="40"><span>Firme</span></a></header>
+<main id="contenido">
+<h1 id="t-titulo">Una tabla</h1>
+<p id="t-intro">Esto es una semana de una tabla de Firme. Para ver la tabla entera, ábrela en Firme.</p>
+
+<section id="tabla" class="tarjeta" hidden aria-live="polite">
+<p class="tarjeta-nombre" id="tabla-nombre"></p>
+<p class="tarjeta-semana" id="tabla-semana"></p>
+</section>
+
+<section id="error" class="aviso" hidden>
+<p id="error-texto"></p>
+</section>
+
+<p id="sin-tabla">Esta página enseña una semana de una tabla de Firme. Ábrela desde el enlace del mensaje.</p>
+
+<h2 id="t-con-firme">¿Tienes Firme en Android?</h2>
+<p id="t-con-firme-texto">Al tocar el enlace del mensaje se abre Firme. Si se ha abierto esta página, prueba con este botón:</p>
+<p><a class="boton" id="abrir-firme" href="firme://">Abrir en Firme</a></p>
+<p id="t-actualizar">Si tienes Firme y se ha abierto esta página, Firme necesita ponerse al día. Después, vuelve a tocar el enlace.</p>
+
+<h2 id="t-sin-firme">¿No tienes Firme?</h2>
+<p id="t-sin-firme-texto">Firme es una app gratuita para Android, sin cuentas ni anuncios. Con un iPhone, o sin instalarla, cada semana se ve en esta página al abrir su enlace.</p>
+<!-- ENLACE DE GOOGLE PLAY PENDIENTE: va aquí cuando la app esté publicada -->
+
+<h2 id="t-privacidad">Tu privacidad y la suya</h2>
+<p><span id="t-privacidad-antes">La semana va dentro del enlace, detrás del símbolo </span><code>#</code><span id="t-privacidad-despues">. Esa parte la lee solo tu navegador: no llega a ningún servidor, y esta página no la envía ni la guarda. Sin cookies y sin analíticas.</span></p>
+<p id="t-privacidad-elige">Solo se ven los días que cada uno hace lo que se propuso. Nunca tu peso, calorías, medidas ni lo que levantas. El enlace caduca a las 3 semanas.</p>
+</main>
+<footer class="pie">
+<nav id="t-pie" aria-label="Enlaces de la web">
+<a href="../">Firme</a>
+<a id="t-pie-privacidad" href="../privacidad/">Política de privacidad</a>
+<a id="t-pie-condiciones" href="../condiciones/">Condiciones de uso</a>
+<a id="t-pie-ayuda" href="../ayuda/">Ayuda</a>
+<a href="../../">Phyners</a>
+</nav>
+</footer>
+</body>
+</html>

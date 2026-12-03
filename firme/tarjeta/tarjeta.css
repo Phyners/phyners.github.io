@@ -1,0 +1,22 @@
+/*
+ * Encargo 29: lo que la tarjeta nueva y la semana de la tabla añaden a
+ * `../pareja/pareja.css` (la tarjeta, el aviso y el botón de siempre).
+ */
+
+.tarjeta-semana {
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+#tarjeta-embarazo,
+#tarjeta-regla {
+  margin-bottom: 0.6em;
+}
+
+@media (max-width: 480px) {
+  .tarjeta-semana {
+    font-size: 1.3125rem;
+  }
+}
